@@ -1,0 +1,331 @@
+:root {
+  --bg: #FFF5F7;
+  --card-bg: rgba(255, 255, 255, 0.94);
+  --text-main: #3D2C34;
+  --text-muted: #7A6570;
+  --rose-accent: #E86B8B;
+  --rose-deep: #D44D72;
+  --gold: #D4A359;
+  --border-color: rgba(232, 107, 139, 0.3);
+  --glow: rgba(232, 107, 139, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fixed Top HUD */
+.journey-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(255, 245, 247, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+  padding: clamp(6px, 1.2vh, 12px) clamp(12px, 3vw, 24px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.journey-title-hud {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(0.9rem, 2vw, 1.25rem);
+  letter-spacing: 1.5px;
+  color: var(--rose-deep);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.journey-tracker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: clamp(120px, 25vw, 260px);
+  flex-shrink: 0;
+}
+
+.track-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: rgba(232, 107, 139, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.track-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--rose-accent));
+  border-radius: 10px;
+}
+
+.hud-status {
+  font-size: clamp(0.6rem, 1.2vw, 0.72rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  font-weight: 700;
+  min-width: 65px;
+  text-align: right;
+}
+
+#particleCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Sticky Container for Card Tunnel Stack */
+.stack-wrapper {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.stack-container {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+/* Absolute Card Stack Layout */
+.journey-card {
+  position: absolute;
+  width: calc(100% - 32px);
+  max-width: 920px;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: clamp(16px, 2.5vw, 24px);
+  padding: clamp(18px, 2.8vw, 32px);
+  box-shadow: 0 20px 50px rgba(232, 107, 139, 0.18), 0 0 30px var(--glow);
+  border: 1.5px solid var(--border-color);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(16px, 2.5vw, 32px);
+  align-items: center;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.hero-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.96);
+  padding: clamp(30px, 5vw, 60px) clamp(20px, 4vw, 40px);
+}
+
+.hero-footer-text {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  margin-top: 16px;
+  font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+  font-weight: 700;
+}
+
+.card-img-wrap {
+  width: 100%;
+  height: clamp(200px, 34vh, 340px);
+  border-radius: clamp(12px, 1.8vw, 18px);
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(212, 77, 114, 0.15);
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background: #fce8ee;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.chapter-badge {
+  font-size: clamp(0.6rem, 1.1vw, 0.72rem);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  font-weight: 700;
+  margin-bottom: clamp(6px, 1vh, 10px);
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(232, 107, 139, 0.12);
+  border: 1px solid rgba(232, 107, 139, 0.3);
+  align-self: flex-start;
+}
+
+.badge-dest {
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+  line-height: 1.05;
+  margin-bottom: clamp(6px, 1vh, 10px);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.card-story {
+  font-size: clamp(0.85rem, 1.3vw, 0.98rem);
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-bottom: clamp(8px, 1.2vh, 12px);
+}
+
+.card-quote {
+  font-size: clamp(0.88rem, 1.35vw, 1.05rem);
+  color: var(--rose-deep);
+  line-height: 1.4;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  border-left: 3px solid var(--rose-accent);
+  padding-left: 12px;
+  margin-bottom: clamp(8px, 1.2vh, 12px);
+  background: rgba(232, 107, 139, 0.05);
+  padding-top: 5px;
+  padding-bottom: 5px;
+  border-radius: 0 8px 8px 0;
+}
+
+.bday-wish-tag {
+  font-size: clamp(0.72rem, 1.2vw, 0.82rem);
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--rose-accent);
+}
+
+/* Destination Section */
+.destination-section {
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(60px, 10vh, 100px) 20px 60px;
+  background: linear-gradient(180deg, var(--bg) 0%, #FFEBEF 100%);
+  border-top: 1px solid var(--border-color);
+  position: relative;
+  z-index: 2;
+}
+
+.dest-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 8vw, 6.5rem);
+  margin-bottom: 15px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.dest-quote {
+  max-width: 720px;
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.celebrate-btn {
+  background: linear-gradient(135deg, var(--rose-accent), var(--rose-deep));
+  color: #FFF;
+  border: none;
+  padding: clamp(12px, 2vw, 16px) clamp(26px, 4vw, 44px);
+  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(212, 77, 114, 0.35);
+  transition: all 0.3s ease;
+}
+
+.celebrate-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(212, 77, 114, 0.45);
+}
+
+@media (max-width: 768px) {
+  .journey-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+  .card-img-wrap {
+    height: clamp(140px, 24vh, 200px);
+  }
+}
